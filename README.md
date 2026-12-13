@@ -24,7 +24,7 @@ Shows which suppliers could expose an organisation to quantum attacks and what t
 
 ## Key Results
 
-Simulated 18-month plan on fictional demo data (`120` suppliers, `2,373` crypto assets, `152` migration tasks); prototype validation, not a real deployment. Visible live on the **Upgrade Priorities** page (`/upgrade-priorities`).
+Simulated 18-month plan on fictional demo data (120 suppliers, 2,373 crypto assets); prototype validation, not a real deployment. Visible live on the **Upgrade Priorities** page (`/upgrade-priorities`).
 
 | Metric (18-Month Horizon) | HiGHS MILP Optimiser | FCFS Greedy Baseline | Difference |
 |---|---:|---:|---|
@@ -33,9 +33,9 @@ Simulated 18-month plan on fictional demo data (`120` suppliers, `2,373` crypto 
 | Missed deadlines | **4** | 9 | **5 fewer misses** |
 | Risk-exposure months | **34,554.7** | 41,248.9 | **16.2% lower exposure** |
 | Scheduled cost | **$4.274M** ($4,274,025) | $4.313M ($4,313,225) | ~0.9% lower |
-| Unscheduled / residual risk (18m) | 2 packages / 0.9% | 0 packages / 0.0% | Respects freeze & dependency caps |
+| Unscheduled / residual risk (18m) | 2 packages / 0.9% | 0 packages / 0.0% | FCFS finishes all; MILP defers 2 low-priority packages within 18-month capacity |
 
-*Solver status: `Optimal (within 0.5% gap)` (`8.41s` observed on live demo; `10.24s` locally on clean DB).*
+While FCFS completes all packages (`0` unscheduled, `0.0%` residual), the MILP plan leaves 2 lower-priority packages unscheduled (`0.9%` residual) within the 18-month capacity—but removes risk faster (`28.9%` vs `20.0%` by month 3, `58.3%` vs `43.3%` by month 6) and misses fewer deadlines (`4` vs `9`). *Solver status: `Optimal (within 0.5% gap)` (about a second or less; varies by machine).*
 
 ## Quality
 
